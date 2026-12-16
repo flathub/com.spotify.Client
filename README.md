@@ -24,11 +24,28 @@ flatpak override --user --socket=x11 com.spotify.Client
 env WAYLAND_DISPLAY= flatpak run com.spotify.Client --ozone-platform=x11 --disable-features=UseOzonePlatform
 ```
 
+To always force X11 (from Wayland), use:
+
+```sh
+flatpak override --user --nosocket=wayland --nosocket=fallback-x11 --socket=x11 --unset-env=WAYLAND_DISPLAY --unset-env=XDG_SESSION_TYPE com.spotify.Client
+```
+
+And put these lines in spotify-flags.conf:
+
+```
+~/.var/app/com.spotify.Client/config/spotify-flags.conf
+
+--ozone-platform=x11
+--disable-features=UseOzonePlatform
+```
+
 To go back to the default behaviour:
 
 ```sh
 flatpak override --user --reset com.spotify.Client
 ```
+
+Remove those lines from spotify-flags.conf.
 
 ### Pipewire and Pulseaudio
 
