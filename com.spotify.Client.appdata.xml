@@ -5,8 +5,10 @@
   <replaces><id>com.spotify.Client.desktop</id></replaces>
   <launchable type="desktop-id">com.spotify.Client.desktop</launchable>
   <name>Spotify</name>
-  <developer id="com.spotify"><name>Spotify</name></developer>
+  <name xml:lang="fa">اسپاتیفای</name>
+  <developer id="com.spotify"><name>Spotify</name><name xml:lang="fa">اسپاتیفای</name></developer>
   <summary>Online music streaming service</summary>
+  <summary xml:lang="fa">خدمت پخش جریانی آهنگ برخط</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary=https://www.spotify.com/us/legal/end-user-agreement/</project_license>
   <url type="homepage">https://www.spotify.com</url>
@@ -20,18 +22,22 @@
   <screenshots>
     <screenshot type="default">
       <caption>Artist</caption>
+      <caption xml:lang="fa">هنرمند</caption>
       <image type="source" width="1920" height="1080">https://raw.githubusercontent.com/flathub/com.spotify.Client/master/screenshots/Artist.png</image>
     </screenshot>
     <screenshot>
       <caption>Playlist</caption>
+      <caption xml:lang="fa">سیاههٔ پخش</caption>
       <image type="source" width="1920" height="1080">https://raw.githubusercontent.com/flathub/com.spotify.Client/master/screenshots/Playlist.png</image>
     </screenshot>
     <screenshot>
       <caption>Podcast</caption>
+      <caption xml:lang="fa">پادپخش</caption>
       <image type="source" width="1920" height="1080">https://raw.githubusercontent.com/flathub/com.spotify.Client/master/screenshots/Podcast.png</image>
     </screenshot>
     <screenshot>
       <caption>Fullscreen</caption>
+      <caption xml:lang="fa">تمام‌صفحه</caption>
       <image type="source" width="1920" height="1080">https://raw.githubusercontent.com/flathub/com.spotify.Client/master/screenshots/Fullscreen.png</image>
     </screenshot>
   </screenshots>
