@@ -44,6 +44,13 @@ if [ -f "${XDG_CONFIG_HOME}/spotify-flags.conf" ]; then
     mapfile -t EXTRA_FLAGS <<< "$(grep -v '^#' "${XDG_CONFIG_HOME}/spotify-flags.conf")"
 fi
 
+# A lock left by an unclean exit makes Spotify exit silently once the
+# hostname has changed (#277). A dangling socket means its owner is gone.
+SINGLETON_DIR="${XDG_CACHE_HOME}/spotify"
+if [ -L "${SINGLETON_DIR}/SingletonSocket" ] && [ ! -S "${SINGLETON_DIR}/SingletonSocket" ]; then
+    rm -f "${SINGLETON_DIR}"/Singleton{Lock,Socket,Cookie}
+fi
+
 env PULSE_PROP_application.icon_name="com.spotify.Client" LD_PRELOAD=/app/lib/spotify-preload.so${LD_PRELOAD:+:$LD_PRELOAD} /app/extra/bin/spotify "${EXTRA_FLAGS[@]}" "$@" &
 
 if [ $URI_HANDLED -eq 1 ]; then
